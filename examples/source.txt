@@ -1,0 +1,5 @@
+CitationDesk synthetic technical reference, version one.
+The archive preserves each document revision as an immutable record.
+A successful citation review checks whether the cited source supports the submitted passage.
+An unavailable or changed source does not establish support for that passage.
+This fixture describes an example system, not independent adoption, a real legal judgment, or investment advice.
