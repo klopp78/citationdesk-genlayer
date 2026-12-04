@@ -214,3 +214,63 @@ def test_nondet_closure_serializes(env):
 def test_manifest_rejections(env,rows):
     _,c=env
     with pytest.raises(Exception): register(c,citations_json=json.dumps(rows))
+
+
+@pytest.mark.parametrize("field", ["statement_hash", "publishable", "index", "citation_hash", "relation", "reason", "support_quote", "source_hash", "source_body", "source_status"])
+def test_validator_checks_every_exported_commitment(env,field):
+    vm,c=env
+    _,_,r=reviewed(env)
+    value=copy.deepcopy(r["assessment"])
+    if field in ("statement_hash","publishable"):
+        value[field]=False if field=="publishable" else "0"*64
+    elif field.startswith("source_"):
+        value["findings"][0]["source"][field[7:]]=999 if field=="source_status" else "forged"
+    else:
+        value["findings"][0][field]=999 if field=="index" else "forged"
+    assert vm.run_validator(leader_result=canonical(value)) is False
+
+
+def test_every_citation_is_required(env):
+    vm,c=env
+    other="Unavailable sources cannot establish support."
+    rows=[dict(claim=CLAIM,url=URL,quote=CLAIM,source_sha256=sha(SOURCE)),
+          dict(claim=other,url="https://other.example/reference.txt",quote=other,source_sha256=sha(other))]
+    vid=register(c,body=CLAIM+" "+other,citations_json=json.dumps(rows))
+    mock(vm)
+    vm.mock_web(re.escape("https://other.example/reference.txt"),{"status":404,"body":"Missing"})
+    rid=c.assess_document(vid)
+    r=json.loads(c.get_review(rid))
+    assert r["assessment"]["findings"][0]["relation"]=="supported"
+    assert r["assessment"]["publishable"] is False
+    with pytest.raises(Exception,match="review_not_publishable_or_expired"): c.publish_document(vid,rid)
+
+
+def test_revoked_draft_cannot_assess_or_publish(env):
+    vm,c=env
+    vid,rid,_=reviewed(env)
+    c.revoke_document(vid,"withdrawn")
+    with pytest.raises(Exception,match="version_closed"): c.assess_document(vid)
+    with pytest.raises(Exception,match="version_closed"): c.publish_document(vid,rid)
+
+
+def test_missing_timestamp_rejected(env):
+    _,c=env
+    import genlayer as gl
+    gl.message.datetime=None
+    with pytest.raises(Exception,match="network_time_unavailable"): register(c)
+
+
+def test_structured_sdk_dictionary_result(env,monkeypatch):
+    vm,c=env
+    import genlayer as gl
+    vid=register(c)
+    mock(vm)
+    seen=[]
+    def structured(prompt,**options):
+        seen.append(options)
+        return {"relation":"supported","support_quote":CLAIM}
+    monkeypatch.setattr(gl.nondet,"exec_prompt",structured)
+    rid=c.assess_document(vid)
+    assert json.loads(c.get_review(rid))["assessment"]["publishable"] is True
+    assert seen and seen[0]["response_format"]=="json"
+    assert vm.run_validator() is True
