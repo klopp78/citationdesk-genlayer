@@ -1,0 +1,10 @@
+{
+  "title": "Immutable document archive: technical memo",
+  "body": "The archive preserves each document revision as an immutable record.",
+  "citations": [{
+    "claim": "The archive preserves each document revision as an immutable record.",
+    "quote": "The archive preserves each document revision as an immutable record.",
+    "url": "https://raw.githubusercontent.com/klopp78/citationdesk-genlayer/02a39e6547b44b73a3420f1c25feede57a9191b3/examples/source.txt",
+    "source_sha256": "2397597487b63c347049fceaeef116f7a149786c70e2c20a6bdff73259d1c9ef"
+  }]
+}
