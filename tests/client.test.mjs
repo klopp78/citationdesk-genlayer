@@ -4,6 +4,7 @@ import {canonical,sha,checkFinal,checkRecord,adapterFactory} from '../docs/clien
 const owner='0x'+'1'.repeat(40), address='0x'+'2'.repeat(40), hash='0x'+'3'.repeat(64);
 const final=()=>({hash,from_address:owner,to_address:address,statusName:'FINALIZED',lifecycle:{state:'finalized',outcome:'accepted'},txExecutionResultName:'FINISHED_WITH_RETURN',consensus_data:{leader_receipt:[{mode:'leader',execution_result:'SUCCESS',result:{status:'return',payload:{raw:[1,2,3]}}}]}});
 test('canonical ASCII encoding matches Python sorted compact JSON',()=>assert.equal(canonical({z:'中',a:[{b:2,a:1}]}),'{"a":[{"a":1,"b":2}],"z":"\\u4e2d"}'));
+test('Python canonical encoding also escapes DEL',()=>assert.equal(canonical({text:'\x7f'}),'{"text":"\\u007f"}'));
 test('finalized successful identity-bound receipt',()=>assert.deepEqual([...checkFinal(final(),hash,owner,address)],[1,2,3]));
 for(const [field,value] of [['statusName','ACCEPTED'],['txExecutionResultName','CONTRACT_ERROR'],['hash','0xwrong'],['from_address',address],['to_address',owner]])test('reject '+field,()=>{const tx=final();tx[field]=value;assert.throws(()=>checkFinal(tx,hash,owner,address))});
 test('lifecycle failure rejected',()=>{const tx=final();tx.lifecycle.outcome='rejected';assert.throws(()=>checkFinal(tx,hash,owner,address))});

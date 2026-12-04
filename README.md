@@ -62,9 +62,24 @@ npm run preview
 ```
 
 Local preview: http://127.0.0.1:3024/ . GitHub Pages serves `docs/`.
-Deployment address and source commit are recorded in `docs/deployment.json` only
-after real deployment. GenVM semantic lint, public CI and live multi-validator
-transactions are not claimed before their actual completion.
+Current v1.1 deployment: `0x0264BCdB99a85F8B97EE7Bb07b305F35b40186ef`,
+Studionet 61999. Source commit `001c287d9297fb18dddef560da14bb25e0646fe6`.
+Full Explorer source equals this pinned GitHub file after CRLF-to-LF and trimEnd
+normalization (13707 vs 13706 characters). The original v1 test instance is
+historical, not the current application deployment.
+
+52 official Direct Mode cases and 16 production client cases pass locally. Public
+CI and GitHub Pages publish through checked-in workflows. The real synthetic
+register/assess/publish sequence is recorded in `deployments/workflow.json`.
+`node scripts/verify-live.mjs` independently verifies finalized successful
+transactions, sender/destination, exact ABI returns and all source/record hashes
+using the official read-only SDK. It writes `deployments/live-proof.json` only
+after successful verification. It never accepts signing credentials.
+GenVM semantic lint and real-user adoption are not claimed.
+
+Demonstration document:
+`cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d`.
+The website's Review & publish reader can inspect it without connecting a wallet.
 
 The public example is explicitly synthetic and does not claim external adoption.
 No private keys, CAPTCHA services, wallet secrets or user documents belong in this repository.

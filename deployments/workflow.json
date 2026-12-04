@@ -2,6 +2,7 @@
   "version_id": "cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d",
   "transactions": [
     {"method":"register_document","hash":"0x70e5697ac68c2b259b8b54968a4f221495acabbf552bda8c021907041345df62"},
-    {"method":"assess_document","hash":"0x8465946c034e4ecc24f12c5ba089491feeabfc5c13f2ba20268ea3c010da057e"}
+    {"method":"assess_document","hash":"0x8465946c034e4ecc24f12c5ba089491feeabfc5c13f2ba20268ea3c010da057e"},
+    {"method":"publish_document","hash":"0xfdb74bcc1bb603b10d271553a325af406122cec236bf2fd4dd5473536d194118"}
   ]
 }

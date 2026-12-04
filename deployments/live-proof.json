@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-04T12:34:34.802Z",
+  "synthetic": true,
+  "contract": "0x0264BCdB99a85F8B97EE7Bb07b305F35b40186ef",
+  "chain_id": 61999,
+  "transactions": [
+    {
+      "method": "register_document",
+      "hash": "0x70e5697ac68c2b259b8b54968a4f221495acabbf552bda8c021907041345df62",
+      "returned_id": "cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d",
+      "status": "FINALIZED",
+      "execution": "SUCCESS"
+    },
+    {
+      "method": "assess_document",
+      "hash": "0x8465946c034e4ecc24f12c5ba089491feeabfc5c13f2ba20268ea3c010da057e",
+      "returned_id": "cdr_5e644b8ededafd705747171127e371be0617c58b061480586c15db4ce23394c4",
+      "status": "FINALIZED",
+      "execution": "SUCCESS"
+    },
+    {
+      "method": "publish_document",
+      "hash": "0xfdb74bcc1bb603b10d271553a325af406122cec236bf2fd4dd5473536d194118",
+      "returned_id": "cdp_93ec6de270e8c823b012870d1c3eb468fa0efcb0c7335a8beff7e76f45e4c40d",
+      "status": "FINALIZED",
+      "execution": "SUCCESS"
+    }
+  ],
+  "document": {
+    "created_at": 1796374026,
+    "id": "cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d",
+    "release_id": "cdp_93ec6de270e8c823b012870d1c3eb468fa0efcb0c7335a8beff7e76f45e4c40d",
+    "review_id": "cdr_5e644b8ededafd705747171127e371be0617c58b061480586c15db4ce23394c4",
+    "revoked": false,
+    "statement": {
+      "body": "The archive preserves each document revision as an immutable record.",
+      "citations": [
+        {
+          "claim": "The archive preserves each document revision as an immutable record.",
+          "quote": "The archive preserves each document revision as an immutable record.",
+          "source_sha256": "2397597487b63c347049fceaeef116f7a149786c70e2c20a6bdff73259d1c9ef",
+          "url": "https://raw.githubusercontent.com/klopp78/citationdesk-genlayer/02a39e6547b44b73a3420f1c25feede57a9191b3/examples/source.txt"
+        }
+      ],
+      "contract": "0x0264bcdb99a85f8b97ee7bb07b305f35b40186ef",
+      "nonce": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+      "parent_id": "",
+      "schema": "citationdesk.v1.1",
+      "title": "Immutable document archive: technical memo"
+    }
+  },
+  "review": {
+    "assessed_at": 1796374729,
+    "assessment": {
+      "findings": [
+        {
+          "citation_hash": "7f5d4e4ede0467598e2492f20e854b77568a76fb72ddaf121baf370d3261ee49",
+          "index": 0,
+          "reason": "semantic_review",
+          "relation": "supported",
+          "source": {
+            "body": "CitationDesk synthetic technical reference, version one.\nThe archive preserves each document revision as an immutable record.\nA successful citation review checks whether the cited source supports the submitted passage.\nAn unavailable or changed source does not establish support for that passage.\nThis fixture describes an example system, not independent adoption, a real legal judgment, or investment advice.\n",
+            "hash": "2397597487b63c347049fceaeef116f7a149786c70e2c20a6bdff73259d1c9ef",
+            "state": "ok",
+            "status": 200
+          },
+          "support_quote": "The archive preserves each document revision as an immutable record."
+        }
+      ],
+      "publishable": true,
+      "statement_hash": "d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d"
+    },
+    "id": "cdr_5e644b8ededafd705747171127e371be0617c58b061480586c15db4ce23394c4",
+    "sequence": 0,
+    "statement_hash": "d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d",
+    "valid_until": 1796461129,
+    "version_id": "cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d"
+  },
+  "release": {
+    "assessment_hash": "e0827ea52697771b09cc4c5599cd0362c511e78ce2ec89975664e6f4e5ac0e8a",
+    "id": "cdp_93ec6de270e8c823b012870d1c3eb468fa0efcb0c7335a8beff7e76f45e4c40d",
+    "owner": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+    "published_at": 1796387496,
+    "review_id": "cdr_5e644b8ededafd705747171127e371be0617c58b061480586c15db4ce23394c4",
+    "statement_hash": "d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d",
+    "version_id": "cdv_d06189b8b5f4eda599800dd84c8d0a7e1ea19ace4e1436be025056c443d67e9d"
+  }
+}
