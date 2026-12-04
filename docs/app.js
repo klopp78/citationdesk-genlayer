@@ -1,6 +1,9 @@
 import {CitationClient} from './adapter.js';
 import {canonical,sha,checkRecord} from './client-core.js';
+import {createIcons,ArrowRightToLine,X} from 'https://esm.sh/lucide@0.468.0';
 const $=id=>document.getElementById(id);
+const brandImage=document.createElement('img');brandImage.src='./logo.png';brandImage.alt='';brandImage.width=33;brandImage.height=33;brandImage.style.borderRadius='4px';document.querySelector('.brandmark').replaceWith(brandImage);
+$('select').textContent='';const selectIcon=document.createElement('i');selectIcon.dataset.lucide='arrow-right-to-line';$('select').append(selectIcon);createIcons({icons:{ArrowRightToLine,X},attrs:{width:18,height:18}});
 const nonce=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let client, account, current, currentReview, page=0, generation=0, busy=false;
 const pendingKey='citationdesk.pending.v1';
